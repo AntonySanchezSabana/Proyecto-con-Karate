@@ -53,3 +53,16 @@ Puedes combinar etiquetas para una ejecución más específica. Por ejemplo, par
 # La coma actúa como un "Y" lógico
 mvn clean test -Dtest=ServerRestRunner -Dkarate.options="--tags @crearusuario,@happypath" -Dkarate.env=cert
 ```
+
+## 3. Reportes de Ejecución
+
+Al finalizar la ejecución de las pruebas, Karate genera automáticamente un reporte detallado en formato HTML.
+
+Puedes encontrar el reporte principal en la siguiente ruta relativa desde la raíz del proyecto:
+
+`target/karate-reports/karate-summary.html`
+
+Para visualizarlo, simplemente abre ese archivo en tu navegador web preferido. El reporte incluye:
+*   Resumen de escenarios exitosos y fallidos.
+*   Detalle paso a paso de cada prueba.
+*   Logs de las peticiones y respuestas HTTP.
