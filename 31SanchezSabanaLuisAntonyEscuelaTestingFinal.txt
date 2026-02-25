@@ -1,0 +1,30 @@
+<31><SANCHEZSABANALUISANTONY>EscuelaTestingFinal/
+  ├─ pom.xml
+  ├─ README.md
+  ├─ .gitignore
+  ├─ .github/
+  │   └─ workflows/
+  │       └─ ci.yml
+  └─ src/
+     └─ test/
+        └─ java/
+           ├─ karate-config.js
+           ├─ logback-test.xml                      (opcional)
+           ├─ common/
+           │   ├─ schemas/
+           │   │   ├─ order-schema.json
+           │   │   └─ user-schema.json
+           │   ├─ test-data/
+           │   │   ├─ users.csv
+           │   │   └─ orders.csv
+           │   ├─ utils.js
+           │   └─ LogMasking.java                   (opcional, recomendado)
+           ├─ store/
+           │   ├─ inventory.feature
+           │   └─ orders.feature
+           ├─ user/
+           │   ├─ users-crud.feature
+           │   └─ auth.feature
+           └─ runners/
+              ├─ PetstoreTest.java                  (suite principal, Runner API)
+              └─ PetstoreJUnitRunnerTest.java       (opcional, JUnit5 runner)

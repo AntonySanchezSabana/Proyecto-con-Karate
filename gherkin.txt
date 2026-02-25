@@ -1,0 +1,57 @@
+@store @order
+Feature: Store - Orders (/store/order)
+
+Background:
+  * url baseUrl
+  * headers defaultHeaders
+  # api_key solo si está presente (evita NPE y permite ejecutar local sin secret)
+  * if (apiKey) header api_key = apiKey
+
+  # Schema reusable (inline o desde archivo)
+  * def orderSchema =
+    """
+    {
+      id: '##number',
+      petId: '##number',
+      quantity: '##number',
+      shipDate: '##string',
+      status: '##string',
+      complete: '##boolean'
+    }
+    """
+
+@STO-ORD-001 @smoke @happy
+Scenario: Crear orden válida
+  Given path 'store', 'order'
+  And request
+    """
+    {
+      "id": #(1),
+      "petId": #(1),
+      "quantity": #(1),
+      "status": "placed",
+      "complete": false
+    }
+    """
+  When method post
+  Then status 200
+  And match response == orderSchema
+  And match response.status == 'placed'
+
+@STO-ORD-006 @negative
+Scenario: Crear orden con status inválido
+  Given path 'store', 'order'
+  And request { id: 2, petId: 1, quantity: 1, status: "invalid" }
+  When method post
+  Then status 400
+
+@STO-GET-DDT @regression @negative
+Scenario Outline: Consultar orden con orderId inválido (data-driven)
+  Given path 'store', 'order', <orderId>
+  When method get
+  Then status <status>
+
+Examples:
+  | orderId | status |
+  | 0       | 400    |
+  | 11      | 400    |

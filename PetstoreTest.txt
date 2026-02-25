@@ -1,0 +1,19 @@
+// src/test/java/runners/PetstoreTest.java
+package runners;
+
+import com.intuit.karate.Results;
+import com.intuit.karate.Runner;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class PetstoreTest {
+
+  @Test
+  void runAll() {
+    Results results = Runner.path("classpath:store", "classpath:user")
+        .tags("~@ignore") // @ignore se omite automáticamente, pero explícito no daña
+        .parallel(5);
+
+    assertEquals(0, results.getFailCount(), results.getErrorMessages());
+  }
+}

@@ -1,0 +1,49 @@
+@user @crud
+Feature: User - CRUD (/user y /user/{username})
+
+Background:
+  * url baseUrl
+  * headers defaultHeaders
+
+  * def userSchema =
+    """
+    {
+      id: '##number',
+      username: '##string',
+      firstName: '##string',
+      lastName: '##string',
+      email: '##string',
+      password: '##string',
+      phone: '##string',
+      userStatus: '##number'
+    }
+    """
+  * def uuid = java.util.UUID.randomUUID() + ''
+  * def newUser = { id: 100, username: 'u_' + uuid, firstName: 'Luis', lastName: 'Sanchez', email: 'luis+' + uuid + '@mail.test', password: '***FROM_SECRET***' }
+
+@USR-CRT-001 @smoke @happy
+Scenario: Crear usuario y validar respuesta (contract-lite)
+  Given path 'user'
+  And request newUser
+  When method post
+  Then status 200
+
+@USR-GET-001 @smoke @happy
+Scenario: Obtener usuario conocido (user1)
+  Given path 'user', 'user1'
+  When method get
+  Then status 200
+  And match response == userSchema
+
+@USR-GET-002 @negative
+Scenario: Obtener usuario inexistente
+  Given path 'user', 'does-not-exist-' + uuid
+  When method get
+  Then status 404
+
+@USR-UPD-002 @negative
+Scenario: Update de usuario inexistente debe retornar 404
+  Given path 'user', 'does-not-exist-' + uuid
+  And request newUser
+  When method put
+  Then status 404
